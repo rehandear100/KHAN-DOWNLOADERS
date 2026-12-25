@@ -1,0 +1,562 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-khan-bg: #f8f8ff;
+  --color-khan-card: #ffffff;
+  --color-khan-purple: #7047e8;
+  --color-khan-purple-dark: #5b32d6;
+  --color-khan-sky: #3da2ff;
+  --color-khan-sky-soft: #80bfff;
+  --color-khan-lavender: #dcd5ff;
+  --color-khan-navy: #18213d;
+  --color-khan-muted: #777b91;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #f8f8ff;
+    color: #18213d;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  html.dark {
+    background-color: #0f1323;
+    color: #f1f3fa;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: inherit;
+    color: inherit;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+}
+
+.khan-gradient-btn {
+  background: linear-gradient(95deg, #7047e8 0%, #5b6cf9 52%, #2fa4ff 100%);
+  box-shadow: 0 8px 22px -8px rgba(112, 71, 232, 0.55);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.khan-gradient-btn:hover:not(:disabled) {
+  filter: brightness(1.04);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px -8px rgba(91, 108, 249, 0.6);
+}
+
+.khan-gradient-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.khan-nav-active {
+  background: linear-gradient(95deg, #7047e8 0%, #5c6df8 60%, #37a1ff 100%);
+  box-shadow: 0 8px 20px -8px rgba(112, 71, 232, 0.55);
+}
+
+.khan-text-gradient {
+  background: linear-gradient(90deg, #7047e8 0%, #4b7cf7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.khan-progress-fill {
+  background: linear-gradient(90deg, #7047e8 0%, #5b6cf9 55%, #2aa6ff 100%);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.khan-shadow-soft {
+  box-shadow: 0 4px 20px -4px rgba(24, 33, 61, 0.055), 0 1px 2px rgba(24, 33, 61, 0.03);
+}
+
+html.dark .khan-shadow-soft {
+  box-shadow: 0 6px 24px -6px rgba(0, 0, 0, 0.38);
+}
+
+.khan-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.khan-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.khan-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(119, 123, 145, 0.28);
+  border-radius: 9999px;
+}
+
+.khan-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(112, 71, 232, 0.45);
+}
+
+/* Khan Downloaders 6.5s Ultra-Smooth Cinematic Intro Motion System */
+@keyframes khanWaveDriftA {
+  0% {
+    transform: translate3d(-12%, -8%, 0) scale(0.96) rotate(-5deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.92;
+  }
+  55% {
+    transform: translate3d(2%, 4%, 0) scale(1.1) rotate(1deg);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate3d(10%, 8%, 0) scale(1.18) rotate(5deg);
+    opacity: 0.85;
+  }
+}
+
+@keyframes khanWaveDriftB {
+  0% {
+    transform: translate3d(14%, 12%, 0) scale(0.92) rotate(6deg);
+    opacity: 0;
+  }
+  22% {
+    opacity: 0.86;
+  }
+  58% {
+    transform: translate3d(-2%, -2%, 0) scale(1.08) rotate(-2deg);
+    opacity: 0.88;
+  }
+  100% {
+    transform: translate3d(-10%, -8%, 0) scale(1.2) rotate(-6deg);
+    opacity: 0.78;
+  }
+}
+
+@keyframes khanRibbonSweep {
+  0% {
+    transform: translate3d(-18%, 2%, 0) scaleX(0.92) skewY(-1deg);
+    opacity: 0;
+  }
+  22% {
+    opacity: 0.96;
+  }
+  65% {
+    transform: translate3d(2%, -1.5%, 0) scaleX(1.03) skewY(0.5deg);
+    opacity: 0.94;
+  }
+  100% {
+    transform: translate3d(14%, -3.5%, 0) scaleX(1.08) skewY(1deg);
+    opacity: 0.78;
+  }
+}
+
+@keyframes khanBokehFloat {
+  0% {
+    transform: translate3d(0, 26px, 0) scale(0.7);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.72;
+  }
+  75% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(12px, -90px, 0) scale(1.15);
+    opacity: 0;
+  }
+}
+
+@keyframes khanLogo3DReveal {
+  0% {
+    opacity: 0;
+    transform: perspective(1000px) translate3d(0, 34px, -180px) rotateY(-64deg) rotateX(20deg) scale(0.52);
+  }
+  32% {
+    opacity: 1;
+    transform: perspective(1000px) translate3d(0, -6px, 32px) rotateY(14deg) rotateX(-6deg) scale(1.06);
+  }
+  58% {
+    opacity: 1;
+    transform: perspective(1000px) translate3d(0, 2px, 0) rotateY(-4deg) rotateX(2deg) scale(0.99);
+  }
+  78% {
+    opacity: 1;
+    transform: perspective(1000px) translate3d(0, -1px, 0) rotateY(1deg) rotateX(0deg) scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1000px) translate3d(0, 0, 0) rotateY(0deg) rotateX(0deg) scale(1);
+  }
+}
+
+@keyframes khanLogoFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotateZ(0deg);
+  }
+  50% {
+    transform: translate3d(0, -7px, 0) rotateZ(0.6deg);
+  }
+}
+
+@keyframes khanLogoHaloPulse {
+  0%, 100% {
+    transform: scale(0.94);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.18);
+    opacity: 0.9;
+  }
+}
+
+@keyframes khanLogoSheen {
+  0% {
+    transform: translate3d(-160%, -12%, 0) skewX(-24deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.92;
+  }
+  100% {
+    transform: translate3d(200%, 12%, 0) skewX(-24deg);
+    opacity: 0;
+  }
+}
+
+@keyframes khanTitleGlowReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0) scale(0.95);
+    filter: blur(10px);
+  }
+  58% {
+    opacity: 1;
+    transform: translate3d(0, -2px, 0) scale(1.015);
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+@keyframes khanTextShimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Smooth curved spiral paths converging into center download orb */
+@keyframes khanOrbitYT {
+  0% {
+    opacity: 0;
+    transform: translate3d(-200px, -72px, 0) scale(0.55) rotate(-22deg);
+  }
+  18% {
+    opacity: 1;
+    transform: translate3d(-168px, -84px, 0) scale(1) rotate(-14deg);
+  }
+  52% {
+    opacity: 1;
+    transform: translate3d(-96px, -48px, 0) scale(0.94) rotate(-6deg);
+  }
+  84% {
+    opacity: 1;
+    transform: translate3d(-26px, -8px, 0) scale(0.76) rotate(-2deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.16) rotate(0deg);
+  }
+}
+
+@keyframes khanOrbitFB {
+  0% {
+    opacity: 0;
+    transform: translate3d(200px, -68px, 0) scale(0.55) rotate(22deg);
+  }
+  18% {
+    opacity: 1;
+    transform: translate3d(166px, -80px, 0) scale(1) rotate(14deg);
+  }
+  52% {
+    opacity: 1;
+    transform: translate3d(94px, -44px, 0) scale(0.94) rotate(6deg);
+  }
+  84% {
+    opacity: 1;
+    transform: translate3d(26px, -8px, 0) scale(0.76) rotate(2deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.16) rotate(0deg);
+  }
+}
+
+@keyframes khanOrbitIG {
+  0% {
+    opacity: 0;
+    transform: translate3d(-184px, 68px, 0) scale(0.55) rotate(20deg);
+  }
+  18% {
+    opacity: 1;
+    transform: translate3d(-154px, 78px, 0) scale(1) rotate(12deg);
+  }
+  52% {
+    opacity: 1;
+    transform: translate3d(-86px, 44px, 0) scale(0.94) rotate(5deg);
+  }
+  84% {
+    opacity: 1;
+    transform: translate3d(-24px, 8px, 0) scale(0.76) rotate(1deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.16) rotate(0deg);
+  }
+}
+
+@keyframes khanOrbitTT {
+  0% {
+    opacity: 0;
+    transform: translate3d(184px, 72px, 0) scale(0.55) rotate(-20deg);
+  }
+  18% {
+    opacity: 1;
+    transform: translate3d(154px, 82px, 0) scale(1) rotate(-12deg);
+  }
+  52% {
+    opacity: 1;
+    transform: translate3d(86px, 46px, 0) scale(0.94) rotate(-5deg);
+  }
+  84% {
+    opacity: 1;
+    transform: translate3d(24px, 8px, 0) scale(0.76) rotate(-1deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.16) rotate(0deg);
+  }
+}
+
+@keyframes khanTrailDraw {
+  0% {
+    stroke-dashoffset: 260;
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.72;
+  }
+  72% {
+    stroke-dashoffset: 0;
+    opacity: 0.65;
+  }
+  100% {
+    stroke-dashoffset: -120;
+    opacity: 0;
+  }
+}
+
+@keyframes khanDownloadCore {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  18% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  34% {
+    opacity: 1;
+    transform: scale(0.98);
+  }
+  52% {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+  78% {
+    opacity: 1;
+    transform: scale(1.22);
+  }
+  90% {
+    opacity: 1;
+    transform: scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes khanArrowDrop {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 3px, 0);
+  }
+}
+
+@keyframes khanRippleBurst {
+  0% {
+    opacity: 0.8;
+    transform: scale(0.6);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(3.1);
+  }
+}
+
+@keyframes khanTaglineWord {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.94);
+    filter: blur(5px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+@keyframes khanIntroBar {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.khan-intro-wave-a {
+  will-change: transform, opacity;
+  animation: khanWaveDriftA 6.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.khan-intro-wave-b {
+  will-change: transform, opacity;
+  animation: khanWaveDriftB 6.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.khan-intro-ribbon {
+  will-change: transform, opacity;
+  animation: khanRibbonSweep 6.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.khan-intro-bokeh {
+  will-change: transform, opacity;
+  animation: khanBokehFloat 5.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+.khan-intro-logo-3d {
+  will-change: transform, opacity;
+  animation: khanLogo3DReveal 1.85s cubic-bezier(0.16, 1, 0.3, 1) 0.45s both;
+  transform-style: preserve-3d;
+}
+.khan-intro-logo-float {
+  will-change: transform;
+  animation: khanLogoFloat 3.6s ease-in-out 2.1s infinite;
+}
+.khan-intro-halo {
+  will-change: transform, opacity;
+  animation: khanLogoHaloPulse 2.8s ease-in-out infinite;
+}
+.khan-intro-sheen {
+  will-change: transform, opacity;
+  animation: khanLogoSheen 1.25s cubic-bezier(0.22, 1, 0.36, 1) 1.35s both;
+}
+.khan-intro-title {
+  will-change: transform, opacity, filter;
+  animation: khanTitleGlowReveal 1.3s cubic-bezier(0.16, 1, 0.3, 1) 1.55s both;
+}
+.khan-intro-shimmer-text {
+  background: linear-gradient(100deg, #7047e8 0%, #3da2ff 35%, #8f6bff 65%, #7047e8 100%);
+  background-size: 220% 220%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: khanTextShimmer 3.6s ease-in-out infinite;
+}
+.khan-intro-trail {
+  stroke-dasharray: 260;
+  animation: khanTrailDraw 1.8s cubic-bezier(0.22, 1, 0.36, 1) 2.5s both;
+}
+.khan-intro-orbit-yt {
+  will-change: transform, opacity;
+  animation: khanOrbitYT 1.9s cubic-bezier(0.42, 0, 0.2, 1) 2.45s both;
+}
+.khan-intro-orbit-fb {
+  will-change: transform, opacity;
+  animation: khanOrbitFB 1.9s cubic-bezier(0.42, 0, 0.2, 1) 2.58s both;
+}
+.khan-intro-orbit-ig {
+  will-change: transform, opacity;
+  animation: khanOrbitIG 1.9s cubic-bezier(0.42, 0, 0.2, 1) 2.71s both;
+}
+.khan-intro-orbit-tt {
+  will-change: transform, opacity;
+  animation: khanOrbitTT 1.9s cubic-bezier(0.42, 0, 0.2, 1) 2.84s both;
+}
+.khan-intro-core {
+  will-change: transform, opacity;
+  animation: khanDownloadCore 2.2s cubic-bezier(0.16, 1, 0.3, 1) 2.35s both;
+}
+.khan-intro-arrow {
+  animation: khanArrowDrop 1.6s ease-in-out 2.9s infinite;
+}
+.khan-intro-ripple {
+  will-change: transform, opacity;
+  animation: khanRippleBurst 1.25s cubic-bezier(0.16, 1, 0.3, 1) 4.18s both;
+}
+.khan-intro-ripple-2 {
+  will-change: transform, opacity;
+  animation: khanRippleBurst 1.35s cubic-bezier(0.16, 1, 0.3, 1) 4.4s both;
+}
+.khan-intro-word-1 {
+  will-change: transform, opacity;
+  animation: khanTaglineWord 0.72s cubic-bezier(0.16, 1, 0.3, 1) 4.4s both;
+}
+.khan-intro-word-2 {
+  will-change: transform, opacity;
+  animation: khanTaglineWord 0.72s cubic-bezier(0.16, 1, 0.3, 1) 4.72s both;
+}
+.khan-intro-word-3 {
+  will-change: transform, opacity;
+  animation: khanTaglineWord 0.72s cubic-bezier(0.16, 1, 0.3, 1) 5.04s both;
+}
+.khan-intro-progress {
+  will-change: transform;
+  transform-origin: left center;
+  animation: khanIntroBar 6.5s linear forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .khan-gradient-btn,
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

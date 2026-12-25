@@ -1,0 +1,179 @@
+{
+  "users": [],
+  "sessions": [],
+  "resetTokens": [],
+  "history": [
+    {
+      "id": "hist-seed-1",
+      "ownerId": "guest",
+      "fileName": "Beautiful Sunset.mp4",
+      "title": "Beautiful Sunset",
+      "sourceUrl": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+      "platform": "youtube",
+      "platformName": "YouTube",
+      "thumbnailUrl": "/src/assets/images/thumb_sunset_ocean_1798128670522.jpg",
+      "quality": "1080p HD",
+      "format": "MP4",
+      "sizeBytes": 15938355,
+      "sizeLabel": "15.2 MB",
+      "status": "metadata_only",
+      "createdAt": "2026-12-24T14:16:21.993Z",
+      "canRedownload": false
+    },
+    {
+      "id": "hist-seed-2",
+      "ownerId": "guest",
+      "fileName": "Cute Cat Video.mp4",
+      "title": "Cute Cat Video",
+      "sourceUrl": "https://vimeo.com/76979871",
+      "platform": "vimeo",
+      "platformName": "Vimeo",
+      "thumbnailUrl": "/src/assets/images/thumb_cat_portrait_1798128670981.jpg",
+      "quality": "720p HD",
+      "format": "MP4",
+      "sizeBytes": 9122611,
+      "sizeLabel": "8.7 MB",
+      "status": "metadata_only",
+      "createdAt": "2026-12-24T13:16:21.993Z",
+      "canRedownload": false
+    },
+    {
+      "id": "hist-seed-3",
+      "ownerId": "guest",
+      "fileName": "Travel Vlog.mp4",
+      "title": "Travel Vlog",
+      "sourceUrl": "https://media.w3.org/2010/05/sintel/trailer.mp4",
+      "platform": "direct",
+      "platformName": "Direct Media",
+      "thumbnailUrl": "/src/assets/images/thumb_city_skyline_1798128670694.jpg",
+      "quality": "720p HD",
+      "format": "MP4",
+      "sizeBytes": 12687769,
+      "sizeLabel": "12.1 MB",
+      "status": "completed",
+      "createdAt": "2026-12-24T11:16:21.993Z",
+      "canRedownload": true
+    }
+  ],
+  "notifications": [
+    {
+      "id": "notif-1798128988080-w3uxo",
+      "ownerId": "guest",
+      "read": false,
+      "createdAt": "2026-12-24T16:16:28.080Z",
+      "title": "Gemini Connected",
+      "message": "Server-side Gemini responded in 1382 ms.",
+      "type": "success"
+    },
+    {
+      "id": "notif-welcome-1",
+      "ownerId": "guest",
+      "title": "Welcome to Khan Downloaders",
+      "message": "Paste a direct media URL to stream and download, or any social media link to inspect real metadata.",
+      "type": "info",
+      "read": false,
+      "createdAt": "2026-12-24T15:51:21.993Z"
+    },
+    {
+      "id": "notif-security-2",
+      "ownerId": "guest",
+      "title": "Authorized Media Mode Active",
+      "message": "Server-side URL validation protects all requests. Configure official APIs in API Integrations for extended metadata.",
+      "type": "success",
+      "read": false,
+      "createdAt": "2026-12-24T14:46:21.993Z"
+    }
+  ],
+  "settingsByOwner": {
+    "guest": {
+      "theme": "light",
+      "language": "en",
+      "defaultQuality": "1080p",
+      "defaultFormat": "MP4",
+      "autoDetectOnPaste": true,
+      "saveHistory": true,
+      "confirmBeforeClear": true,
+      "displayName": "Rehan Nawaz",
+      "email": "guest@khandownloader.app",
+      "avatarUrl": "/src/assets/images/avatar_user_profile_1798128670370.jpg"
+    }
+  },
+  "integrations": {
+    "gemini": {
+      "enabled": true,
+      "lastTestedAt": "2026-12-24T16:16:28.079Z",
+      "lastTestStatus": "connected",
+      "lastLatencyMs": 1382,
+      "lastError": null
+    },
+    "youtubeDataApi": {
+      "enabled": false,
+      "lastTestedAt": null,
+      "lastError": null
+    },
+    "authorizedProcessor": {
+      "enabled": false,
+      "lastTestedAt": null,
+      "lastError": null
+    }
+  },
+  "downloadTokens": [
+    {
+      "token": "ca7c99e11870f0dd9075444d6f7f8d0387c06a5f",
+      "ownerId": "guest",
+      "targetUrl": "https://media.w3.org/2010/05/sintel/trailer.mp4",
+      "fileName": "trailer.mp4",
+      "mimeType": "video/mp4",
+      "platform": "direct",
+      "platformName": "Direct Media",
+      "title": "trailer",
+      "quality": "Original",
+      "format": "MP4",
+      "sizeBytes": 4372373,
+      "expiresAt": "2026-12-25T12:10:54.294Z"
+    },
+    {
+      "token": "a5096f064c56af452244c8ad68c5a141bd40a82a",
+      "ownerId": "guest",
+      "targetUrl": "https://media.w3.org/2010/05/sintel/trailer.mp4",
+      "fileName": "trailer.mp4",
+      "mimeType": "video/mp4",
+      "platform": "direct",
+      "platformName": "Direct Media",
+      "title": "trailer",
+      "quality": "Original",
+      "format": "MP4",
+      "sizeBytes": 4372373,
+      "expiresAt": "2026-12-25T12:38:14.251Z"
+    },
+    {
+      "token": "c4f148e267ed70b8eb314fd71bd88c2390fdb060",
+      "ownerId": "guest",
+      "targetUrl": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.webm",
+      "fileName": "flower.webm",
+      "mimeType": "video/webm",
+      "platform": "direct",
+      "platformName": "Direct Media",
+      "title": "flower",
+      "quality": "Original",
+      "format": "WEBM",
+      "sizeBytes": 554058,
+      "expiresAt": "2026-12-25T12:38:14.410Z"
+    },
+    {
+      "token": "ccf7ed52285942a2232f09bd175d2e43f1d3e8f3",
+      "ownerId": "guest",
+      "targetUrl": "https://i.ytimg.com/vi/aqz-KE-bpKQ/hqdefault.jpg",
+      "fileName": "Big Buck Bunny 60fps 4K - Official Blender Foundation Short Film_thumbnail.jpg",
+      "mimeType": "image/jpeg",
+      "platform": "youtube",
+      "platformName": "YouTube",
+      "title": "Big Buck Bunny 60fps 4K - Official Blender Foundation Short Film (Thumbnail)",
+      "thumbnailUrl": "https://i.ytimg.com/vi/aqz-KE-bpKQ/hqdefault.jpg",
+      "quality": "Thumbnail HD",
+      "format": "JPG",
+      "sizeBytes": null,
+      "expiresAt": "2026-12-25T12:38:14.588Z"
+    }
+  ]
+}

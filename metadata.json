@@ -1,0 +1,6 @@
+{
+  "name": "Khan Downloaders",
+  "description": "Detect media, inspect available formats and quality, and download authorized videos and audio across supported platforms with built-in AI assistance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
